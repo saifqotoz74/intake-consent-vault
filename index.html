@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Intake and Consent Vault</title><link rel="stylesheet" href="style.css">
+<style>.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button.on{background:#3b5bdb;color:#fff}canvas{border:1.5px dashed #9aa5c4;border-radius:10px;width:100%;height:150px;touch-action:none;background:#fcfdff}.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400}.chk input{width:auto;margin-top:5px}.rec{padding:10px 0;border-bottom:1px solid #edf0f7;cursor:pointer}.alert{background:#fff3bf;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:600}.sig{max-width:260px;border:1px solid #d3d9e8;border-radius:8px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}</style></head>
+<body><header><h1>Intake and Consent Vault</h1><p>Clients fill the form on their phone. You get one searchable record with signature, allergies and history.</p></header>
+<main>
+<div class="tabs"><button id="t1" class="on">Client form</button><button id="t2">Records</button></div>
+<section id="v1" class="card">
+<h2>Intake and consent</h2>
+<form id="f" class="grid">
+<label>Full name<input id="name" required autocomplete="name"></label>
+<label>Phone<input id="phone" inputmode="tel" required></label>
+<label>Email<input id="email" type="email"></label>
+<label>Allergies (write "none" if none)<input id="allergy" required placeholder="e.g. latex, nuts"></label>
+<label>Medical conditions or medications<input id="med" placeholder="e.g. pregnant, blood thinners"></label>
+<label>Service today<input id="service" placeholder="e.g. lash lift"></label>
+<label class="chk"><input type="checkbox" id="c1" required><span>I confirm the information above is correct and complete.</span></label>
+<label class="chk"><input type="checkbox" id="c2" required><span>I consent to the treatment and understand the risks explained to me.</span></label>
+<div><div class="hint">Sign with finger or mouse</div><canvas id="pad"></canvas><div class="row"><button type="button" id="clr">Clear signature</button></div></div>
+<button class="primary">Submit form</button><p id="msg" class="hint"></p>
+</form></section>
+<section id="v2" class="card" hidden>
+<h2>Client records</h2>
+<input id="q" placeholder="Search name, phone, allergy..." style="margin-bottom:8px">
+<div id="list"></div><div id="detail"></div>
+<div class="row"><button id="exp">Export all (JSON backup)</button></div></section>
+</main><script src="app.js"></script></body></html>
